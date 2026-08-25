@@ -3,6 +3,9 @@ import { useState } from "react";
 import { useWidgets } from "../context/WidgetsContext";
 import { widgetRegistry } from "../lib/widgetRegistry";
 import WidgetCard from "../components/WidgetCard";
+import { DndContext, closestCenter } from "@dnd-kit/core";
+import { SortableContext, rectSortingStrategy, arrayMove } from "@dnd-kit/sortable";
+import SortableWidget from "../components/SortableWidget";
 
 export default function Home() {
   const {widgets, setWidgets} = useWidgets();
@@ -13,25 +16,33 @@ export default function Home() {
   function removeWidget(idToRemove) {
     setWidgets(widgets.filter((widget) => widget.id !== idToRemove));
   }
-  
 
+  function handleDragEnd(event) {
+    const { active, over } = event;
+
+    if (!over) return;
+    const fromIndex = widgets.findIndex((widget) => widget.id === active.id);
+    const toIndex = widgets.findIndex((widget) => widget.id === over.id)
+
+    const reorder = arrayMove(widgets, fromIndex, toIndex)
+    setWidgets(reorder)
+  }
+  
+  
 
   return(
     <div>
         <h1>Widgets</h1>
-        <div className="flex flex-wrap gap-4">
-            {widgets.map((test) => {
-              const Component = widgetRegistry[test.type]
-              return (
-                <div key={test.id}>
-                  <WidgetCard>
-                    <Component config={test.config} />
-                    <button onClick={() => removeWidget(test.id)}>Remove</button>
-                  </WidgetCard>
-                </div>
-              )
-            })}
-        </div> 
+        <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={widgets.map((w) => w.id)} strategy={rectSortingStrategy}>
+            <div className="flex flex-wrap gap-4">
+              {widgets.map((widget) => (
+                <SortableWidget key={widget.id} widget={widget} onRemove={removeWidget} />
+              ))}
+            </div>
+          </SortableContext>
+        </DndContext>
+         
         <button onClick={() => setModalOpen(true)}>Add widget</button>
         {modalOpen && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
