@@ -32,6 +32,24 @@ export function calculateVar(history) {
     return Math.min(...varDifference);
 }
 
+export function calculateDrawDown(history) {
+    const drawdowns = [];
+    let peak = history[0].value;
+
+    for(let i = 0; i < history.length;i++) {
+        if(history[i].value > peak) {
+            peak = history[i].value;
+        }
+        const dayDrawdown = (history[i].value - peak) / peak;
+        drawdowns.push({
+            date: history[i].date,
+            drawdown: dayDrawdown
+        })
+    }
+    return drawdowns
+
+}
+
 export const mockNavData = {
     A: generateNavHistory(100,180),
     B: generateNavHistory(250,180)

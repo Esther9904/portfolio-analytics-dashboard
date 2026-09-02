@@ -1,6 +1,8 @@
+import { useTheme } from "../context/ThemeContext";
 export default function WidgetCard({ children }) {
+    const {theme} = useTheme()
     return (
-        <div className="p-4 border rounded bg-white">
+        <div className={`${theme.cardAccent} p-4 rounded bg-white`} >
             {children}
         </div>
     );

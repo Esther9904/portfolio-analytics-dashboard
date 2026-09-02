@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useWidgets } from "../context/WidgetsContext";
+import { useTheme } from "../context/ThemeContext";
 import { widgetRegistry } from "../lib/widgetRegistry";
 import WidgetCard from "../components/WidgetCard";
 import { DndContext, closestCenter } from "@dnd-kit/core";
@@ -9,6 +10,7 @@ import SortableWidget from "../components/SortableWidget";
 
 export default function Home() {
   const {widgets, setWidgets} = useWidgets();
+  const {theme, setTheme} = useTheme();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedType, setSelectedType] = useState("nav-chart");
   const [selectedPortfolio, setSelectedPortfolio] = useState("A");
@@ -32,7 +34,7 @@ export default function Home() {
 
   return(
     <div>
-        <h1>Widgets</h1>
+        <h1 className="text-2xl font-bold text-gray-900 mb-4">Widgets</h1>
         <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <SortableContext items={widgets.map((w) => w.id)} strategy={rectSortingStrategy}>
             <div className="flex flex-wrap gap-4">
@@ -43,21 +45,25 @@ export default function Home() {
           </SortableContext>
         </DndContext>
          
-        <button onClick={() => setModalOpen(true)}>Add widget</button>
+        <button className={theme.primaryButton} onClick={() => setModalOpen(true)}>Add widget</button>
         {modalOpen && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
             <div className="bg-white p-6 rounded shadow-lg">
+              <h2 className={theme.heading}>Add New Widget</h2>
 
-              <select value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
+              <label htmlFor="type" className="block text-sm font-medium text-gray-700 mb-1">Select Type</label>
+              <select id="type" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
                 <option value="nav-chart">NAV Chart</option>
                 <option value="var-gauge">VaR Gauge</option>
+                <option value="drawdown-chart">Drawdown Chart</option>
               </select>
 
-              <select value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
+              <label htmlFor="portfolio" className="block text-sm font-medium text-gray-700 mb-1">Select Portfolio</label>
+              <select id="portfolio" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
                 <option value="A">Portfolio A</option>
                 <option value="B">Portfolio B</option>
               </select>
-              <button onClick={() => {
+              <button className={theme.primaryButton} onClick={() => {
                 const widgetOptions = {
                   type: selectedType,
                   config: {portfolioId: selectedPortfolio},
