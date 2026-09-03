@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import FocusTrap from "focus-trap-react";
 import { useWidgets } from "../context/WidgetsContext";
 import { useTheme } from "../context/ThemeContext";
 import { widgetRegistry } from "../lib/widgetRegistry";
@@ -29,6 +30,20 @@ export default function Home() {
     const reorder = arrayMove(widgets, fromIndex, toIndex)
     setWidgets(reorder)
   }
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if(e.key === "Escape") {
+        setModalOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [modalOpen]);
   
   
 
@@ -48,31 +63,33 @@ export default function Home() {
         <button className={theme.primaryButton} onClick={() => setModalOpen(true)}>Add widget</button>
         {modalOpen && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-            <div className="bg-white p-6 rounded shadow-lg">
-              <h2 className={theme.heading}>Add New Widget</h2>
+            <FocusTrap>
+              <div className="bg-white p-6 rounded shadow-lg">
+                <h2 className={theme.heading}>Add New Widget</h2>
 
-              <label htmlFor="type" className="block text-sm font-medium text-gray-700 mb-1">Select Type</label>
-              <select id="type" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
-                <option value="nav-chart">NAV Chart</option>
-                <option value="var-gauge">VaR Gauge</option>
-                <option value="drawdown-chart">Drawdown Chart</option>
-              </select>
+                <label htmlFor="type" className="block text-sm font-medium text-gray-700 mb-1">Select Type</label>
+                <select id="type" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
+                  <option value="nav-chart">NAV Chart</option>
+                  <option value="var-gauge">VaR Gauge</option>
+                  <option value="drawdown-chart">Drawdown Chart</option>
+                </select>
 
-              <label htmlFor="portfolio" className="block text-sm font-medium text-gray-700 mb-1">Select Portfolio</label>
-              <select id="portfolio" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
-                <option value="A">Portfolio A</option>
-                <option value="B">Portfolio B</option>
-              </select>
-              <button className={theme.primaryButton} onClick={() => {
-                const widgetOptions = {
-                  type: selectedType,
-                  config: {portfolioId: selectedPortfolio},
-                  id: crypto.randomUUID()
-                }
-                setWidgets([...widgets, widgetOptions])
-                setModalOpen(false)
-              }}>Add</button>
-            </div>
+                <label htmlFor="portfolio" className="block text-sm font-medium text-gray-700 mb-1">Select Portfolio</label>
+                <select id="portfolio" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
+                  <option value="A">Portfolio A</option>
+                  <option value="B">Portfolio B</option>
+                </select>
+                <button className={theme.primaryButton} onClick={() => {
+                  const widgetOptions = {
+                    type: selectedType,
+                    config: {portfolioId: selectedPortfolio},
+                    id: crypto.randomUUID()
+                  }
+                  setWidgets([...widgets, widgetOptions])
+                  setModalOpen(false)
+                }}>Add</button>
+              </div>
+            </FocusTrap>
           </div>
         )}
     </div>
