@@ -18,7 +18,7 @@ function generateNavHistory(startValue, days) {
     return history;
 }
 
-function calculateReturns(history) {
+export function calculateReturns(history) {
     const varDifference = [];
     for(let i = 1; i <= history.length - 1; i++) {
         const difference = (history[i].value - history[i-1].value)/history[i-1].value;

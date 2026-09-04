@@ -72,13 +72,18 @@ export default function Home() {
                   <option value="nav-chart">NAV Chart</option>
                   <option value="var-gauge">VaR Gauge</option>
                   <option value="drawdown-chart">Drawdown Chart</option>
+                  <option value="correlation-matrix">Correlation Matrix</option>
                 </select>
 
-                <label htmlFor="portfolio" className="block text-sm font-medium text-gray-700 mb-1">Select Portfolio</label>
-                <select id="portfolio" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
-                  <option value="A">Portfolio A</option>
-                  <option value="B">Portfolio B</option>
-                </select>
+                {selectedType !== "correlation-matrix" && (
+                  <div>
+                    <label htmlFor="portfolio" className="block text-sm font-medium text-gray-700 mb-1">Select Portfolio</label>
+                    <select id="portfolio" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
+                      <option value="A">Portfolio A</option>
+                      <option value="B">Portfolio B</option>
+                    </select>
+                  </div>
+                )}
                 <button className={theme.primaryButton} onClick={() => {
                   const widgetOptions = {
                     type: selectedType,
