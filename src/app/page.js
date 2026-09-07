@@ -73,9 +73,10 @@ export default function Home() {
                   <option value="var-gauge">VaR Gauge</option>
                   <option value="drawdown-chart">Drawdown Chart</option>
                   <option value="correlation-matrix">Correlation Matrix</option>
+                  <option value="brinson-attribution">Brinson Attribution</option>
                 </select>
 
-                {selectedType !== "correlation-matrix" && (
+                {selectedType !== "correlation-matrix" && selectedType !== "brinson-attribution" && (
                   <div>
                     <label htmlFor="portfolio" className="block text-sm font-medium text-gray-700 mb-1">Select Portfolio</label>
                     <select id="portfolio" className="border border-gray-300 rounded px-3 py-2 w-full mb-3" value={selectedPortfolio} onChange={(e) => setSelectedPortfolio(e.target.value)}>
