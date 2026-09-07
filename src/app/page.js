@@ -48,19 +48,32 @@ export default function Home() {
   
 
   return(
-    <div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">Widgets</h1>
-        <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={widgets.map((w) => w.id)} strategy={rectSortingStrategy}>
-            <div className="flex flex-wrap gap-4">
-              {widgets.map((widget) => (
-                <SortableWidget key={widget.id} widget={widget} onRemove={removeWidget} />
-              ))}
+    <div className="min-h-screen bg-gray-50">
+        <header className="flex items-center justify-between px-6 py-4 bg-white shadow-sm mb-6">
+          <h1 className="text-2xl font-bold text-gray-900">Widgets</h1>
+          <button className={theme.primaryButton} onClick={() => setModalOpen(true)}>Add widget</button>
+        </header>
+        <div className="px-6">
+          {widgets.length === 0 ? (
+            <div className="text-center py-16 text-gray-500">
+              <p className="text-lg font-medium mb-2">No widgets Yet</p>
+              <p className="mb-4">Add your first widget to get started.</p>
+              <button className={theme.primaryButton} onClick={() => setModalOpen(true)}>Add widget</button>
             </div>
-          </SortableContext>
-        </DndContext>
+          ) : (
+            <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+              <SortableContext items={widgets.map((w) => w.id)} strategy={rectSortingStrategy}>
+                <div className="flex flex-wrap gap-4">
+                  {widgets.map((widget) => (
+                    <SortableWidget key={widget.id} widget={widget} onRemove={removeWidget} />
+                  ))}
+                </div>
+              </SortableContext>
+            </DndContext>
+          )}
+        </div>
          
-        <button className={theme.primaryButton} onClick={() => setModalOpen(true)}>Add widget</button>
+        
         {modalOpen && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
             <FocusTrap>
